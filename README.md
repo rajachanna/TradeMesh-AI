@@ -180,3 +180,9 @@ Algorithmic trading software · Python automation · Broker/exchange API integra
 **MIT License.** Contributions and technically specific issues are welcome.
 
 <sub>**Disclaimer:** Trading can lose money. This repository is an experimental, paper-only software demonstration; it does not give investment advice or guarantee strategy profitability. Do not connect it directly to live-funded accounts or expose it to the public internet without a security and architecture review.</sub>
+
+---
+
+### Contact & Collaboration
+
+**Telegram:** [@Mukhtiarali_99](https://t.me/Mukhtiarali_99)
