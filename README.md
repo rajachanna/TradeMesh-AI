@@ -17,9 +17,17 @@
 
 ---
 
+## Nexus Quant — multi-asset command center
+
+**[Launch the interactive terminal](https://rajachanna.github.io/TradeMesh-AI/)**
+
+![Nexus Quant dashboard](arena/nexus-dashboard.png)
+
+Eight-market historical long/short paper portfolio: $10,000 → $14,595.83 marked equity (+45.96%), 19.41% maximum close-based drawdown, 276 simulated fills, hypothetical costs included. No real-money trading, external LLM or blind forward validation. [Full assumptions and research limitations](arena/README.md).
+
 ## TradeMesh Elite — institutional-style research desk
 
-**[Open Elite Terminal](https://rajachanna.github.io/TradeMesh-AI/)** · [Original three-agent arena](https://rajachanna.github.io/TradeMesh-AI/competition.html)
+**[Open Elite Terminal](https://rajachanna.github.io/TradeMesh-AI/desk.html)** · [Original three-agent arena](https://rajachanna.github.io/TradeMesh-AI/competition.html)
 
 ![Elite terminal](arena/elite-dashboard.png)
 

@@ -19,7 +19,7 @@ jobs:
         with:
           node-version: '22'
       - run: node --test arena/tests/*.test.mjs
-      - run: node --check arena/app.mjs && node --check arena/elite.mjs
+      - run: node --check arena/app.mjs && node --check arena/elite.mjs && node --check arena/terminal.mjs
   deploy:
     needs: test
     runs-on: ubuntu-latest

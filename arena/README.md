@@ -44,3 +44,15 @@ Educational research prototype. No live money, leverage, exchange routing, exter
 Open `desk.html` or the site root. Daily BTC/USD, fixed EMA 20/60 regime (long/short), 50% initial synthetic notional, next-open fills, 0.10% fee and 0.04% adverse slippage per fill, 0.03% daily short carry. 480 warmup days, 240 fixed chronological evaluation days; no parameter sweep or genuinely blinded future test. Close-based 20% halt trigger is not a guaranteed loss bound. No margin engine or liquidation simulator. Ending equity marks the open short; closed trades alone lost $649.07. Open net P&L $1,744.57, total marked equity $11,095.49, max drawdown 9.98%, 9 fills and 1 of 4 closed trades profitable. Price-only benchmark −36.81%. Earlier 3-agent losses remain at competition.html. The result is historical and cannot establish live profitability.
 
 Run all tests: `node --test arena/tests/*.test.mjs`. Refresh daily data intentionally with `python3 arena/tools/fetch_daily.py` (changes experiment).
+
+## Nexus Quant — multi-asset portfolio command center
+
+[Launch Nexus](https://rajachanna.github.io/TradeMesh-AI/) · [Elite single-market desk](https://rajachanna.github.io/TradeMesh-AI/desk.html) · [Original arena](https://rajachanna.github.io/TradeMesh-AI/competition.html)
+
+![Nexus dashboard](nexus-dashboard.png)
+
+Fixed-rule synthetic long/short portfolio across BTC, ETH, SOL, XRP, ADA, LINK, DOGE and AVAX USD markets. Eight aligned Kraken daily OHLC series, 720 completed candles each; the last 240 days are evaluated after a fixed 480-day pre-evaluation period. Direction uses an EMA(20) initialized on the last 20 closes versus EMA(60) initialized on the last 60 closes. Weekly next-open rebalancing targets 100% gross notional with inverse 20-day annualized volatility weighting. Actual gross can drift. Fee 0.10%, adverse slippage 0.04% per fill, assumed short carry 0.03% daily. A close-based 20% drawdown halt schedules liquidation at the next bar open (sub-dollar residual rebalance orders are ignored). No exchange margin or liquidation model.
+
+Apr 15–Dec 11 2026 UTC evaluation: $10,000 → $14,595.83 marked equity (+45.96%), price-only equal-weight benchmark −38.28%, 19.41% maximum close-marked drawdown, 1.54 annualized daily Sharpe (zero risk-free rate), 276 simulated fills, $481.70 total fee and short carry (slippage is embedded in fills). Ending positions are marked, not liquidated. No parameter sweep for this configuration, but this is an already-known historical sample, not a blinded forward test or verified live performance. All eight symbols were selected as a research universe, without a historical listing/delisting survivorship study. Costs are hypothetical. No LLM is connected and no real trades are sent.
+
+Refresh dataset intentionally with `python3 arena/tools/fetch_universe.py`; this changes the evaluation. Run `node --test arena/tests/*.test.mjs`.

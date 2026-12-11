@@ -1,0 +1,9 @@
+import test from "node:test";import assert from "node:assert/strict";import fs from "node:fs";import {Nexus,SETTINGS,metrics} from "../nexus.mjs";
+const m=JSON.parse(fs.readFileSync(new URL("../universe.json",import.meta.url))).markets;
+test("eight aligned markets and initial flat balance",()=>{const a=new Nexus(m);assert.equal(a.names.length,8);assert.equal(a.equity,10000);assert.equal(a.fills.length,0)});
+test("prefix invariance",()=>{const a=new Nexus(m),b=new Nexus(Object.fromEntries(Object.entries(m).map(([k,v])=>[k,v.slice(0,550)])));while(b.step())a.step();assert.deepEqual(a.history,b.history);assert.deepEqual(a.fills,b.fills)});
+test("causal next-open fills and adverse slippage",()=>{const a=new Nexus(m);while(a.step());assert.ok(a.fills.length>0);for(const f of a.fills){assert.equal(f.i,f.signalIndex+1);assert.ok(Math.abs(f.price-m[f.k][f.i][1]*(1+Math.sign(f.quantity)*SETTINGS.slip))<1e-8);assert.ok(f.fee>0)}});
+test("cash, mark and costs reconcile",()=>{const a=new Nexus(m);while(a.step()){assert.ok(Math.abs(a.equity-a.cash-a.names.reduce((s,k)=>s+a.positions[k]*m[k][a.i][4],0))<1e-7);assert.ok(a.carry>=0)}assert.ok(Math.abs(a.fees-a.fills.reduce((s,f)=>s+f.fee,0))<1e-7)});
+test("fixed weekly target gross budget and no future data",()=>{const a=new Nexus(m);assert.ok(Math.abs(Object.values(a.pending.weights).reduce((s,x)=>s+Math.abs(x),0)-1)<1e-10);while(a.step()){if(a.pending)assert.ok(Object.values(a.pending.weights).reduce((s,x)=>s+Math.abs(x),0)<=1+1e-10)}});
+test("halt flattens and stays flat",()=>{const a=new Nexus(m);a.step();a.halted=true;a.decide();a.step();assert.ok(Object.values(a.positions).every(q=>Math.abs(q*m.BTC[a.i][4])<2));while(a.step());assert.equal(a.halted,true)});
+test("metrics finite",()=>{const a=new Nexus(m);while(a.step());assert.ok(Object.values(metrics(a.history)).every(Number.isFinite))});
