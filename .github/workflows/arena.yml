@@ -18,8 +18,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test arena/tests/engine.test.mjs
-      - run: node --check arena/app.mjs
+      - run: node --test arena/tests/*.test.mjs
+      - run: node --check arena/app.mjs && node --check arena/elite.mjs
   deploy:
     needs: test
     runs-on: ubuntu-latest

@@ -1,6 +1,6 @@
 # TradeMesh Arena — autonomous strategy competition
 
-[**Interactive terminal**](https://rajachanna.github.io/TradeMesh-AI/) · [TradeMesh AI source](https://github.com/rajachanna/TradeMesh-AI)
+[**Original interactive arena**](https://rajachanna.github.io/TradeMesh-AI/competition.html) · [TradeMesh AI source](https://github.com/rajachanna/TradeMesh-AI)
 
 ![Actual BTC paper replay dashboard](dashboard.png)
 
@@ -38,3 +38,9 @@ Source: https://api.kraken.com/0/public/OHLC (public market data). Fixed snapsho
 Educational research prototype. No live money, leverage, exchange routing, external Grok/GPT/Claude API, production execution or independently validated alpha. One short historical window cannot establish profitability. Simplified fees and slippage are assumptions; spread, liquidity, partial fills, market impact and network latency are not modeled. Strategy parameters are illustrative, not optimized or investment recommendations. The arena is separate from the original TradeMesh FastAPI webhook prototype, which is unchanged.
 
 **Contact:** [NextGen Tech Solutions](https://nextgentechdev.com) · [Telegram @Mukhtiarali_99](https://t.me/Mukhtiarali_99)
+
+## Elite desk: Regime Sentinel
+
+Open `desk.html` or the site root. Daily BTC/USD, fixed EMA 20/60 regime (long/short), 50% initial synthetic notional, next-open fills, 0.10% fee and 0.04% adverse slippage per fill, 0.03% daily short carry. 480 warmup days, 240 fixed chronological evaluation days; no parameter sweep or genuinely blinded future test. Close-based 20% halt trigger is not a guaranteed loss bound. No margin engine or liquidation simulator. Ending equity marks the open short; closed trades alone lost $649.07. Open net P&L $1,744.57, total marked equity $11,095.49, max drawdown 9.98%, 9 fills and 1 of 4 closed trades profitable. Price-only benchmark −36.81%. Earlier 3-agent losses remain at competition.html. The result is historical and cannot establish live profitability.
+
+Run all tests: `node --test arena/tests/*.test.mjs`. Refresh daily data intentionally with `python3 arena/tools/fetch_daily.py` (changes experiment).

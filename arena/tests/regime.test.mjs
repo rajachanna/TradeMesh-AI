@@ -1,0 +1,8 @@
+import test from "node:test";import assert from "node:assert/strict";import fs from "node:fs";import {RegimeDesk,CONFIG} from "../regime.mjs";
+const rows=JSON.parse(fs.readFileSync(new URL("../daily.json",import.meta.url))).rows;
+test("future suffix cannot affect earlier state",()=>{const a=new RegimeDesk(rows),b=new RegimeDesk(rows.slice(0,550));while(b.step())a.step();assert.deepEqual(a.history,b.history);assert.deepEqual(a.orders,b.orders);assert.equal(a.pending.target,b.pending.target)});
+test("all orders next bar open and adverse fills",()=>{const a=new RegimeDesk(rows);while(a.step());assert.ok(a.orders.length);for(const o of a.orders){assert.equal(o.i,o.signalIndex+1);const buy=["OPEN LONG","CLOSE SHORT"].includes(o.side);assert.ok(Math.abs(o.price-rows[o.i][1]*(1+(buy?1:-1)*CONFIG.slip))<1e-8);assert.ok(o.fee>0)}});
+test("paper equity reconciles with marked position",()=>{const a=new RegimeDesk(rows);while(a.step()){assert.ok(Math.abs(a.equity-(a.balance+a.qty*(rows[a.i][4]-a.entry)))<1e-7);assert.ok(a.fees>=0);assert.ok(a.carry>=0)}});
+test("realized and open position costs reconcile",()=>{const a=new RegimeDesk(rows);while(a.step()){const open=a.qty*(rows[a.i][4]-a.entry)-a.entryFee-a.entryCarry;assert.ok(Math.abs(a.equity-10000-a.realized-open)<1e-6)}});
+test("halt prevents new exposure",()=>{const a=new RegimeDesk(rows);a.halted=true;a.decide();a.step();assert.equal(a.qty,0)});
+test("initial state and fixed holdout",()=>{const a=new RegimeDesk(rows);assert.equal(a.i,479);assert.equal(a.equity,10000);assert.equal(a.orders.length,0);while(a.step());assert.equal(a.history.length,241)});

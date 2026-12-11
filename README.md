@@ -17,9 +17,17 @@
 
 ---
 
-## New: TradeMesh Arena
+## TradeMesh Elite — institutional-style research desk
 
-**[Launch the interactive autonomous strategy lab](https://rajachanna.github.io/TradeMesh-AI/)** — three competing paper agents, including an online logistic regression model, on fixed public Kraken historical market data. Candlestick and equity charts, fees, next-bar fills, risk halts and exportable audit logs. [Read the experiment and limitations](arena/README.md). No live orders or external LLM connection.
+**[Open Elite Terminal](https://rajachanna.github.io/TradeMesh-AI/)** · [Original three-agent arena](https://rajachanna.github.io/TradeMesh-AI/competition.html)
+
+![Elite terminal](arena/elite-dashboard.png)
+
+Regime Sentinel is a fixed 20/60 EMA long/short synthetic paper strategy, evaluated over 240 daily bars after 480 indicator warmup bars. Apr 15–Dec 11, 2026 UTC: $10,000 → $11,095.49 marked equity (+10.95%), including $1,744.57 open net P&L and −$649.07 realized P&L. Maximum close-marked drawdown 9.98%. No real orders, no external LLM, no guarantee or blinded forward validation. See [method and assumptions](arena/README.md).
+
+## Original: TradeMesh Arena
+
+**[Launch the interactive autonomous strategy lab](https://rajachanna.github.io/TradeMesh-AI/competition.html)** — three competing paper agents, including an online logistic regression model, on fixed public Kraken historical market data. Candlestick and equity charts, fees, next-bar fills, risk halts and exportable audit logs. [Read the experiment and limitations](arena/README.md). No live orders or external LLM connection.
 
 ![TradeMesh Arena dashboard](arena/dashboard.png)
 
