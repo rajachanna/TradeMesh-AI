@@ -19,7 +19,7 @@ jobs:
         with:
           node-version: '22'
       - run: node --test arena/tests/*.test.mjs
-      - run: node --check arena/app.mjs && node --check arena/elite.mjs && node --check arena/terminal.mjs
+      - run: node --check arena/app.mjs && node --check arena/elite.mjs && node --check arena/terminal.mjs && node --check arena/atlas-ui.mjs
   deploy:
     needs: test
     runs-on: ubuntu-latest
@@ -29,7 +29,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: arena
+      - name: Allow uploaded artifact metadata to become visible
+        run: sleep 10
       - uses: actions/deploy-pages@v4

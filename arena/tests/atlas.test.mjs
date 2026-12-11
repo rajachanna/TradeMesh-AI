@@ -1,0 +1,8 @@
+import test from "node:test";import assert from "node:assert/strict";import fs from "node:fs";import {Atlas,C,correlations,stats} from "../atlas.mjs";
+const m=JSON.parse(fs.readFileSync(new URL("../universe.json",import.meta.url))).markets;
+test("prefix invariance of causal ensemble",()=>{const a=new Atlas(m),b=new Atlas(Object.fromEntries(Object.entries(m).map(([k,v])=>[k,v.slice(0,540)])));while(b.step())a.step();assert.deepEqual(a.history,b.history);assert.deepEqual(a.fills,b.fills);assert.deepEqual(a.w,b.w)});
+test("all execution follows signal and includes costs",()=>{const a=new Atlas(m);while(a.step());for(const f of a.fills){assert.equal(f.i,f.signal+1);assert.ok(Math.abs(f.price-m[f.k][f.i][1]*(1+Math.sign(f.qty)*C.slip))<1e-8);assert.ok(f.fee>0)}});
+test("attribution reconciles all net marked P&L",()=>{const a=new Atlas(m);while(a.step()){assert.ok(Math.abs(a.attribution().reduce((s,v)=>s+v.pnl,0)-(a.eq-C.capital))<1e-7);assert.ok(Math.abs(a.weights.reduce((s,x)=>s+x,0)-1)<1e-9)}});
+test("target gross bound",()=>{const a=new Atlas(m);while(a.step()){if(a.pending)assert.ok(Object.values(a.pending.weights).reduce((s,v)=>s+Math.abs(v),0)<=1+1e-9)}});
+test("risk halt closes exposure",()=>{const a=new Atlas(m);a.step();a.halted=true;a.decide();a.step();assert.ok(Object.values(a.positions).every(v=>Math.abs(v)<1e-9));while(a.step());assert.ok(a.halted)});
+test("correlation symmetry and finite metrics",()=>{const a=new Atlas(m);while(a.step());const r=correlations(m,a.i);r.forEach((v,i)=>v.forEach((x,j)=>{assert.ok(Math.abs(x-r[j][i])<1e-9);assert.ok(Math.abs(x)<=1)}));assert.ok(Object.values(stats(a.history)).every(Number.isFinite))});

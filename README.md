@@ -17,9 +17,17 @@
 
 ---
 
+## ATLAS — comparative quant intelligence terminal
+
+**[Open ATLAS](https://rajachanna.github.io/TradeMesh-AI/)** · [Standalone Nexus](https://rajachanna.github.io/TradeMesh-AI/nexus.html)
+
+![ATLAS research terminal](arena/atlas-dashboard.png)
+
+Two independent historical paper portfolios, same 240 daily bars and starting USD 10,000. Existing Nexus fixed-rule control finished at $14,595.83 (+45.96%); new adaptive four-model ensemble finished at $8,870.06 (−11.30%); price-only reference $6,172.26 (−38.28%). Complexity did not improve performance on this sample. Interactive correlation network, model weight and signal matrix, stress tests, asset attribution, start-date sensitivity and execution audit. All outcomes preserved. No live-money claims or external LLM. [Full methodology](arena/README.md#atlas-comparative-research-terminal).
+
 ## Nexus Quant — multi-asset command center
 
-**[Launch the interactive terminal](https://rajachanna.github.io/TradeMesh-AI/)**
+**[Launch Nexus standalone](https://rajachanna.github.io/TradeMesh-AI/nexus.html)**
 
 ![Nexus Quant dashboard](arena/nexus-dashboard.png)
 
