@@ -1,0 +1,15 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import {Arena,validate,WARMUP,CAPITAL,ALLOCATION,FEE,SLIP} from "../engine.mjs";
+const market=JSON.parse(fs.readFileSync(new URL("../market.json",import.meta.url))).markets;
+const rows=market.BTC;
+test("market is completed contiguous and valid",()=>{for(const r of Object.values(market))assert.ok(validate(r).length>200)});
+test("same prefix generates same state without future data",()=>{const a=new Arena(rows),b=new Arena(rows.slice(0,250));while(b.step())a.step();assert.deepEqual(a.agents,b.agents);assert.deepEqual(a.orders,b.orders);assert.deepEqual(a.model,b.model)});
+test("each fill follows the signal by one bar",()=>{const a=new Arena(rows);while(a.step());assert.ok(a.orders.length>0);for(const o of a.orders){assert.equal(o.fillIndex,o.signalIndex+1);assert.ok(Math.abs(o.price-rows[o.fillIndex][1]*(o.side==="BUY"?1+SLIP:1-SLIP))<1e-8);assert.ok(o.fee>0)}});
+test("cash equity and fees reconcile every bar",()=>{const a=new Arena(rows);while(a.step()){for(const x of a.agents){assert.ok(x.cash>=-1e-8);assert.ok(x.qty>=0);assert.ok(Math.abs(x.equity-x.cash-x.qty*rows[a.i][4])<1e-7);assert.ok(x.maxDD>=0);assert.ok(x.fees>=0)}}});
+test("reproducible full run",()=>{const a=new Arena(rows),b=new Arena(rows);while(a.step());while(b.step());assert.deepEqual(a.orders,b.orders);assert.deepEqual(a.agents,b.agents)});
+test("initial model trained only through warmup",()=>{const a=new Arena(rows);assert.equal(a.i,WARMUP-1);assert.equal(a.modelUpdates,WARMUP-24);assert.equal(a.agents[0].equity,CAPITAL)});
+test("no entry after risk halt",()=>{const a=new Arena(rows);a.agents[0].halt=true;a.agents[0].pending={action:"BUY",index:a.i,reason:"test"};a.step();assert.equal(a.agents[0].qty,0)});
+test("position allocation and fee on first fill",()=>{const a=new Arena(rows),x=a.agents[0];x.pending={action:"BUY",index:a.i,reason:"test"};a.step();assert.ok(Math.abs(x.entryCost-CAPITAL*ALLOCATION)<1e-7);assert.ok(Math.abs(x.fees-x.qty*x.entry*FEE)<1e-7)});
+test("bad timestamp and invalid candle rejected",()=>{const r=rows.map(x=>x.slice());r[5][0]+=1;assert.throws(()=>new Arena(r));r[5][0]-=1;r[5][2]=1;assert.throws(()=>new Arena(r))});

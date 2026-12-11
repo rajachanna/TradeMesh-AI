@@ -17,6 +17,12 @@
 
 ---
 
+## New: TradeMesh Arena
+
+**[Launch the interactive autonomous strategy lab](https://rajachanna.github.io/TradeMesh-AI/)** — three competing paper agents, including an online logistic regression model, on fixed public Kraken historical market data. Candlestick and equity charts, fees, next-bar fills, risk halts and exportable audit logs. [Read the experiment and limitations](arena/README.md). No live orders or external LLM connection.
+
+![TradeMesh Arena dashboard](arena/dashboard.png)
+
 ## The problem worth solving
 
 Trading automation becomes unreliable when alerts, order routing, risk limits and portfolio state live in separate systems. A signal may be repeated; an order may exceed available capital; a trader may have no clear audit trail.
